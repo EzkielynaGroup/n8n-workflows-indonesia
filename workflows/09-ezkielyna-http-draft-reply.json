@@ -1,0 +1,59 @@
+{
+  "name": "Ezkielyna API — Draft a reply; do not send it",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "0715f6c6-e365-5f8d-909c-ab221710cbb1",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.ezkielyna.store/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": false,
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"model\": \"deepseek-v4.1-flash\", \"stream\": false, \"messages\": [{\"role\": \"system\", \"content\": \"Write a concise, helpful draft reply. This workflow only creates a draft; it must never send or publish messages.\"}, {\"role\": \"user\", \"content\": \"Fictional example: A user asks where to find the list of models available to their API key. Reply with one clear next step.\"}], \"max_tokens\": 400}"
+      },
+      "id": "be145ec1-1891-512e-935b-69fb10c0364e",
+      "name": "Call Ezkielyna API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Call Ezkielyna API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "eaf2c50c-60bc-5f55-acd4-90b01cf42219",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

@@ -1,10 +1,10 @@
 # n8n Workflows Indonesia
 
-Empat workflow [n8n](https://n8n.io) siap impor untuk UMKM dan developer Indonesia: CS toko di Telegram, ringkas PDF ke Google Sheets, draf balasan email, dan API terjemahan. Semua prompt dan catatan dalam Bahasa Indonesia.
+Sembilan workflow [n8n](https://n8n.io) siap impor untuk UMKM dan developer Indonesia: CS toko di Telegram, ringkas PDF ke Google Sheets, draf balasan email, dan API terjemahan. Semua prompt dan catatan dalam Bahasa Indonesia.
 
-Workflow memakai node **OpenAI Chat Model** dengan **Base URL kustom**, jadi bisa dipakai dengan penyedia apa pun yang kompatibel dengan format OpenAI. Contoh default: `https://api.ezkielyna.store/v1` dengan model `deepseek-v4.1-flash`.
+Empat workflow pertama memakai node **OpenAI Chat Model** dan Base URL kustom, sehingga dapat memakai penyedia yang kompatibel dengan format OpenAI. Lima workflow baru memakai **HTTP Request** secara langsung untuk contoh Ezkielyna API. Semua workflow HTTP Request baru hanya berjalan manual, nonaktif saat impor, dan membatasi keluaran chat hingga 400 token. Contoh default: `https://api.ezkielyna.store/v1` dengan model `deepseek-v4.1-flash`.
 
-> English: four importable n8n workflows (Telegram shop assistant, PDF summary to Google Sheets, Gmail reply drafts, translation webhook) with Indonesian prompts. They use the OpenAI Chat Model node with a custom base URL, so any OpenAI-compatible provider works.
+> English: nine n8n workflow JSON files: four integration examples and five manual HTTP Request starters for Ezkielyna API. The first four use OpenAI Chat Model; the five starters contain no credentials and pass the repository validator, but have not yet been imported or smoke-tested in an n8n instance.
 
 | File | Isi | Node utama |
 |---|---|---|
@@ -12,8 +12,20 @@ Workflow memakai node **OpenAI Chat Model** dengan **Base URL kustom**, jadi bis
 | [`02-ringkas-pdf-ke-google-sheets.json`](workflows/02-ringkas-pdf-ke-google-sheets.json) | Form unggah PDF → ringkasan 5 poin + tindak lanjut → satu baris di Google Sheets | n8n Form, Extract from File, Basic LLM Chain, Google Sheets |
 | [`03-draf-balasan-email-gmail.json`](workflows/03-draf-balasan-email-gmail.json) | Email baru → AI menulis **draf** balasan di thread yang sama (tidak terkirim otomatis); promosi dan notifikasi dilewati | Gmail Trigger, Basic LLM Chain, If, Gmail |
 | [`04-api-terjemahan-webhook.json`](workflows/04-api-terjemahan-webhook.json) | Endpoint `POST /webhook/terjemah` dengan header kunci, mengembalikan `{"terjemahan": "..."}` | Webhook, Basic LLM Chain, Respond to Webhook |
+| [`05-ezkielyna-http-model-list.json`](workflows/05-ezkielyna-http-model-list.json) | Cek model yang dapat dipakai oleh key | Manual Trigger, HTTP Request |
+| [`06-ezkielyna-http-first-chat.json`](workflows/06-ezkielyna-http-first-chat.json) | Request chat pertama melalui endpoint OpenAI-compatible | Manual Trigger, HTTP Request |
+| [`07-ezkielyna-http-summarize.json`](workflows/07-ezkielyna-http-summarize.json) | Ringkas teks contoh sintetis | Manual Trigger, HTTP Request |
+| [`08-ezkielyna-http-classify.json`](workflows/08-ezkielyna-http-classify.json) | Klasifikasikan tiket dukungan fiktif | Manual Trigger, HTTP Request |
+| [`09-ezkielyna-http-draft-reply.json`](workflows/09-ezkielyna-http-draft-reply.json) | Buat draf jawaban saja; tidak mengirim pesan | Manual Trigger, HTTP Request |
 
-Setiap workflow punya **sticky note** berisi langkah setup di kanvasnya.
+Setiap workflow integrasi punya **sticky note** berisi langkah setup di kanvasnya. Lima contoh HTTP Request tidak memakai trigger otomatis atau integrasi pengiriman pesan; workflow tetap manual dan nonaktif. Empat contoh chat dapat memakai saldo saat dijalankan.
+
+### HTTP Request: contoh Ezkielyna API
+
+Endpoint dan model contoh mengikuti [dokumentasi API](https://api.ezkielyna.store/docs/). Buat credential **Header Auth** di n8n dengan nama header `Authorization` dan nilai `Bearer <API key kamu>`, lalu pilih credential tersebut di node HTTP Request. File JSON tidak menyimpan API key, credential ID, atau nama credential. Pilih key group dan model yang didukung akunmu. Jangan mengaktifkan jadwal atau webhook untuk contoh manual ini tanpa menambah batas pemakaian dan penanganan data.
+
+Keempat file integrasi yang lama sudah diperiksa di n8n 2.47. Lima contoh HTTP Request baru lolos `scripts/validate.py`; impor dan eksekusi di instance n8n belum diverifikasi.
+
 
 ## Cara impor
 
@@ -21,12 +33,13 @@ Semua tipe node dan versinya sudah dicek tersedia di **n8n 2.47** (November 2026
 
 1. Buka n8n → **Workflows** → **Create workflow**.
 2. Klik menu **⋯** (kanan atas) → **Import from File**, pilih file `.json` dari folder [`workflows/`](workflows). Bisa juga salin isi file lalu tempel (Ctrl+V / Cmd+V) di kanvas kosong.
-3. Buat credential **OpenAI** (sekali saja, dipakai semua workflow):
+3. Untuk workflow **01–04**, buat credential **OpenAI** (sekali saja, dipakai workflow ini):
    - **API Key**: key dari penyedia kamu (`sk-...`)
    - **Base URL**: alamat API penyedia yang kompatibel dengan OpenAI, misalnya `https://api.ezkielyna.store/v1`
-4. Buka node **OpenAI Chat Model** di workflow, pilih credential tadi. Model diisi lewat mode **ID** (`deepseek-v4.1-flash`); ganti dengan nama model lain dari penyedia kamu kalau perlu.
-5. Lengkapi credential lain yang diminta workflow (Telegram, Google Sheets, Gmail, atau Header Auth), lalu ikuti sticky note.
-6. Klik **Test workflow** untuk mencoba, lalu aktifkan.
+4. Buka node **OpenAI Chat Model** di workflow 01–04, pilih credential tadi. Model diisi lewat mode **ID** (`deepseek-v4.1-flash`); ganti dengan nama model lain dari penyedia kamu kalau perlu.
+5. Untuk workflow **05–09**, buat credential **Header Auth** dengan nama header `Authorization` dan nilai `Bearer <API key kamu>`, lalu pilih di node HTTP Request. Jangan menaruh API key di file workflow atau mengekspor credential saat membagikan.
+6. Lengkapi credential lain yang diminta workflow 01–04 (Telegram, Google Sheets, Gmail, atau Header Auth), lalu ikuti sticky note.
+7. Jalankan **Execute workflow** secara manual untuk mencoba. Hanya aktifkan workflow 01–04 setelah credential, data, biaya, dan privasi diperiksa; workflow 05–09 tetap manual.
 
 Credential di file hanya berupa **nama**, tanpa key. Saat impor, n8n akan meminta kamu memilih atau membuat credential sendiri.
 

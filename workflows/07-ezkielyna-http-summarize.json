@@ -1,0 +1,59 @@
+{
+  "name": "Ezkielyna API — Summarize a sample text",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "fa731d43-c06b-532a-934c-2aab23fc26fa",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.ezkielyna.store/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": false,
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"model\": \"deepseek-v4.1-flash\", \"stream\": false, \"messages\": [{\"role\": \"user\", \"content\": \"Summarize this sample in three bullets: A small neighborhood library extended its weekend hours after a community survey. Attendance increased, and volunteers added a monthly beginner coding session.\"}], \"max_tokens\": 400}"
+      },
+      "id": "dd7b8182-2e68-5419-b84d-6d52a67b9ca8",
+      "name": "Call Ezkielyna API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Call Ezkielyna API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a0f4f494-110d-5cea-8aa8-a4eaec805258",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
