@@ -1,5 +1,7 @@
 # n8n Workflows Indonesia
 
+[![Powered by Ezkielyna API](https://ezkielyna.store/badge/powered-by-ezkielyna.svg)](https://ezkielyna.store/)
+
 Sembilan workflow [n8n](https://n8n.io) siap impor untuk UMKM dan developer Indonesia: CS toko di Telegram, ringkas PDF ke Google Sheets, draf balasan email, dan API terjemahan. Semua prompt dan catatan dalam Bahasa Indonesia.
 
 Empat workflow pertama memakai node **OpenAI Chat Model** dan Base URL kustom, sehingga dapat memakai penyedia yang kompatibel dengan format OpenAI. Lima workflow baru memakai **HTTP Request** secara langsung untuk contoh Ezkielyna API. Semua workflow HTTP Request baru hanya berjalan manual, nonaktif saat impor, dan membatasi keluaran chat hingga 400 token. Contoh default: `https://api.ezkielyna.store/v1` dengan model `deepseek-v4.1-flash`.
